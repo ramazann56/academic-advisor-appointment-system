@@ -92,7 +92,7 @@ dotnet test
 ```
 
 academic-advisor-appointment-system/
-│   └── AcademicAdvisorAppointmentSystem.Tests/
+├── AcademicAdvisorAppointmentSystem/
 │   ├── Areas/
 │   ├── Controllers/
 │   ├── Data/
