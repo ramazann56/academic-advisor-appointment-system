@@ -61,7 +61,7 @@ Replace `YOUR_STRONG_PASSWORD` with a strong password of your choice. Do not sha
 
 Initial administrator email:
 
-`yonetici2026@akademik.test`
+`admin@akademik.test`
 
 ### 5. Apply database migrations
 
