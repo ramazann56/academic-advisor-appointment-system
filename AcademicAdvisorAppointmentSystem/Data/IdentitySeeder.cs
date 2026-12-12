@@ -26,7 +26,7 @@ namespace AcademicAdvisorAppointmentSystem.Data
             var userManager = serviceProvider.GetRequiredService<UserManager<ApplicationUser>>();
             var configuration = serviceProvider.GetRequiredService<IConfiguration>();
 
-            string email = "yonetici2026@akademik.test";
+            string email = "admin@akademik.test";
             string password = configuration["SeedAdmin:Password"]
                 ?? throw new InvalidOperationException(
                     "SeedAdmin:Password ayarı bulunamadı. User Secrets üzerinden tanımlayın.");
