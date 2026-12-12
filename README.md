@@ -91,6 +91,9 @@ Run the automated tests from the repository root:
 dotnet test
 ```
 
+## Project Structure
+
+```text
 academic-advisor-appointment-system/
 ├── AcademicAdvisorAppointmentSystem/
 │   ├── Areas/
@@ -104,7 +107,7 @@ academic-advisor-appointment-system/
 ├── .gitignore
 ├── README.md
 └── PROPOSAL.md
-
+```
 
 ## Security
 
