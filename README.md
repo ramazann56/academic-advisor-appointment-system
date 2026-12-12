@@ -51,7 +51,7 @@ cd academic-advisor-appointment-system
 dotnet restore
 ```
 
-### 4. Install Entity Framework tool
+### 4. Install Entity Framework Core tool
 
 ```bash
 dotnet tool install --global dotnet-ef --version 10.0.13
@@ -100,23 +100,3 @@ academic-advisor-appointment-system/
 │   ├── Controllers/
 │   ├── Data/
 │   ├── Models/
-│   ├── Views/
-│   ├── wwwroot/
-│   ├── AcademicAdvisorAppointmentSystem.Tests/
-│   │   └── AcademicAdvisorAppointmentSystem.Tests.csproj
-│   └── AcademicAdvisorAppointmentSystem.csproj
-├── AcademicAdvisorAppointmentSystem.slnx
-├── .gitignore
-├── README.md
-└── PROPOSAL.md
-```
-
-## Security
-
-- Administrator passwords are configured using User Secrets.
-- Sensitive credentials should not be committed to GitHub.
-- Role-based authorization protects restricted application areas.
-
-## Project Proposal
-
-See [PROPOSAL.md](PROPOSAL.md) for the original software project proposal.
