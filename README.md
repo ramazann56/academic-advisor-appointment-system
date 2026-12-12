@@ -91,20 +91,20 @@ Run the automated tests from the repository root:
 dotnet test
 ```
 
-## Project Structure
-
-```text
-AcademicAdvisorAppointmentSystem/
+academic-advisor-appointment-system/
 ├── AcademicAdvisorAppointmentSystem/
 │   ├── Areas/
 │   ├── Controllers/
 │   ├── Data/
 │   ├── Models/
 │   ├── Views/
-│   └── wwwroot/
-├── AcademicAdvisorAppointmentSystem.Tests/
-└── AcademicAdvisorAppointmentSystem.slnx
-```
+│   ├── wwwroot/
+│   └── AcademicAdvisorAppointmentSystem.Tests/
+├── AcademicAdvisorAppointmentSystem.slnx
+├── .gitignore
+├── README.md
+└── PROPOSAL.md
+
 
 ## Security
 
