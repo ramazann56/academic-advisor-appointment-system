@@ -1,0 +1,323 @@
+﻿@page
+@model AcademicAdvisorAppointmentSystem.Areas.Identity.Pages.Account.LoginModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Sisteme Giriş";
+}
+
+<style>
+    .login-page {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+        background: #f2f8fa;
+    }
+
+    .login-wrapper {
+        width: 100%;
+        max-width: 480px;
+    }
+
+    .login-card {
+        background: #fff;
+        border-radius: 18px;
+        padding: 35px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-logo {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        border-radius: 18px;
+        background: #e2f8fa;
+        color: #079eae;
+        font-size: 34px;
+    }
+
+    .login-header h2 {
+        color: #263746;
+        font-weight: 750;
+        font-size: 25px;
+    }
+
+    .login-header p {
+        color: #7b8791;
+        font-size: 14px;
+    }
+
+    .login-card .form-label {
+        color: #53616d;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .login-input {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+        .login-input .form-control {
+            height: 56px;
+            border: 1px solid #e1e7eb;
+            border-radius: 11px;
+            padding: 12px 15px 12px 45px;
+            font-size: 15px;
+        }
+
+            .login-input .form-control:focus {
+                border-color: #0aa7b7;
+                box-shadow: 0 0 0 3px rgba(10, 167, 183, 0.12);
+            }
+
+    .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 16px;
+        color: #8b99a3;
+        font-size: 19px;
+        z-index: 2;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 12px;
+        top: 13px;
+        border: none;
+        background: transparent;
+        color: #87949e;
+        font-size: 19px;
+        cursor: pointer;
+    }
+
+    .remember-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 5px 0 25px;
+        color: #687782;
+        font-size: 14px;
+    }
+
+        .remember-row a {
+            color: #079eae;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+    .login-button {
+        width: 100%;
+        height: 56px;
+        border: none;
+        border-radius: 11px;
+        background: linear-gradient(110deg, #0bb4c2, #0799aa);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .login-button:hover {
+            background: #078b9b;
+            color: white;
+        }
+
+    .login-divider {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 22px 0;
+        color: #89949d;
+        font-size: 14px;
+    }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e5e9ec;
+        }
+
+    .register-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 55px;
+        border: 1px solid #0aa7b7;
+        border-radius: 11px;
+        color: #079eae;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .register-button:hover {
+            background: #e9f9fa;
+            color: #078b9b;
+        }
+
+    .login-footer {
+        margin-top: 20px;
+        text-align: center;
+        color: #7b8791;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+        .login-footer a {
+            color: #079eae;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+    @@media (max-width: 576px) {
+        .login-page {
+            padding: 20px 12px;
+        }
+
+        .login-card {
+            padding: 27px 22px;
+        }
+    }
+</style>
+
+<div class="login-page">
+    <div class="login-wrapper">
+        <div class="login-card">
+
+            <div class="login-header">
+                <div class="login-logo">🎓</div>
+                <h2>Akademik Danışmanlık Sistemi</h2>
+                <p>Hesabınıza giriş yapın</p>
+            </div>
+
+            <form method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label">
+                        E-posta Adresi
+                    </label>
+
+                    <div class="login-input">
+                        <span class="input-icon">✉</span>
+                        <input asp-for="Input.Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="E-posta adresinizi girin" />
+                    </div>
+
+                    <span asp-validation-for="Input.Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label">
+                            Şifre
+                        </label>
+
+                        <div class="login-input">
+                            <span class="input-icon">🔒</span>
+
+                            <input asp-for="Input.Password"
+                                   type="password"
+                                   id="loginPassword"
+                                   class="form-control"
+                                   placeholder="Şifrenizi girin" />
+
+                            <button type="button"
+                                    id="togglePassword"
+                                    class="password-toggle"
+                                    aria-label="Şifreyi göster">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span asp-validation-for="Input.Password"
+                              
+                          class="text-danger"></span>
+                </div>
+
+                <div class="remember-row">
+                    <div class="form-check">
+                        <input asp-for="Input.RememberMe"
+                               class="form-check-input" />
+                        <label asp-for="Input.RememberMe"
+                               class="form-check-label">
+                            Beni hatırla
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Giriş Yap
+                </button>
+
+                <div class="login-divider">
+                    veya
+                </div>
+
+                <a asp-page="./Register" class="register-button">
+                    Kayıt Ol
+                </a>
+
+                <div class="login-footer">
+                    Üniversite akademik danışmanlık ve randevu sistemi
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const toggle = document.getElementById("togglePassword");
+        const password = document.getElementById("loginPassword");
+
+        const eyeOpen = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>`;
+
+        const eyeClosed = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3l18 18"/>
+                        <path d="M10.6 10.6a2 2 0 002.8 2.8"/>
+                        <path d="M9.9 5.2A10.5 10.5 0 0122 12"/>
+                        <path d="M6.2 6.2A15 15 0 002 12s3.5 7 10 7c1.3 0 2.5-.3 3.6-.8"/>
+                    </svg>`;
+
+        toggle.innerHTML = eyeOpen;
+
+        toggle.addEventListener("click", function () {
+            const visible = password.type === "password";
+            password.type = visible ? "text" : "password";
+            toggle.innerHTML = visible ? eyeClosed : eyeOpen;
+        });
+    </script>
+}

@@ -1,0 +1,80 @@
+﻿@model AcademicAdvisorAppointmentSystem.ViewModels.AdminProfileViewModel
+
+@{
+    ViewData["Title"] = "Hesap Bilgilerim";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header">
+            <h4>Hesap Bilgilerim</h4>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <form asp-action="ManageProfile" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label">Ad</label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LastName" class="form-label">Soyad</label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">E-posta</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <hr />
+
+                <h5>Şifre Değiştirme</h5>
+                <p class="text-muted">
+                    Şifrenizi değiştirmek istemiyorsanız şifre alanlarını boş bırakın.
+                </p>
+
+                <div class="mb-3">
+                    <label asp-for="CurrentPassword" class="form-label">Mevcut Şifre</label>
+                    <input asp-for="CurrentPassword" type="password" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="CurrentPassword" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NewPassword" class="form-label">Yeni Şifre</label>
+                    <input asp-for="NewPassword" type="password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="NewPassword" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmNewPassword" class="form-label">Yeni Şifre Tekrar</label>
+                    <input asp-for="ConfirmNewPassword" type="password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmNewPassword" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Bilgilerimi Güncelle
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

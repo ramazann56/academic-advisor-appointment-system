@@ -1,0 +1,109 @@
+﻿@model IEnumerable<AcademicAdvisorAppointmentSystem.Models.Announcement>
+
+@{
+    ViewData["Title"] = "Duyurularım";
+}
+
+<div class="container">
+    <h2 class="mb-4">Duyurularım</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Yeni Duyuru Paylaş</h5>
+        </div>
+
+        <div class="card-body">
+            <form asp-controller="Advisor"
+                  asp-action="CreateAnnouncement"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Duyuru Başlığı</label>
+                    <input type="text"
+                           name="title"
+                           class="form-control"
+                           maxlength="150"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Duyuru İçeriği</label>
+                    <textarea name="content"
+                              class="form-control"
+                              rows="5"
+                              required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Duyuru Kime Gösterilsin?</label>
+                    <select name="audience" class="form-select" required>
+                        <option value="0">Bölümdeki Tüm Öğrenciler</option>
+                        <option value="1">Onaylanmış Randevum Bulunan Öğrenciler</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Duyuruyu Paylaş
+                </button>
+            </form>
+           
+        </div>
+    </div>
+
+    <h5 class="mb-3">Paylaştığım Duyurular</h5>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz duyuru paylaşmadınız.
+        </div>
+    }
+    else
+    {
+        @foreach (var announcement in Model)
+        {
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5>@announcement.Title</h5>
+
+                    <p style="white-space: pre-wrap;">@announcement.Content</p>
+
+                    <small class="text-muted">
+                        Paylaşım tarihi:
+                        @announcement.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                    </small>
+
+                    <form asp-controller="Advisor"
+                          asp-action="DeleteAnnouncement"
+                          method="post"
+                          class="mt-3">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@announcement.Id" />
+
+                        <button type="submit"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Bu duyuruyu silmek istediğinize emin misiniz?')">
+                            Duyuruyu Sil
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    }
+</div>

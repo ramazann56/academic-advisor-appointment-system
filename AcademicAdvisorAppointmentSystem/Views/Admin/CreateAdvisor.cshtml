@@ -1,0 +1,131 @@
+﻿@model AcademicAdvisorAppointmentSystem.ViewModels.CreateAdvisorViewModel
+
+@{
+    ViewData["Title"] = "Danışman Oluştur";
+}
+
+<div class="container mt-5" style="max-width: 750px;">
+
+    <div class="mb-4">
+        <h2 style="color: #172554; font-weight: 700;">
+            Yeni Danışman Oluştur
+        </h2>
+        <p class="text-muted">
+            Sisteme yeni bir akademik danışman hesabı ekleyin.
+        </p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <form asp-controller="Admin"
+                  asp-action="CreateAdvisor"
+                  method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label">
+                        Ad
+                    </label>
+                    <input asp-for="FirstName"
+                           class="form-control"
+                           placeholder="Danışmanın adı" />
+                    <span asp-validation-for="FirstName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LastName" class="form-label">
+                        Soyad
+                    </label>
+                    <input asp-for="LastName"
+                           class="form-control"
+                           placeholder="Danışmanın soyadı" />
+                    <span asp-validation-for="LastName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">
+                        E-posta
+                    </label>
+                    <input asp-for="Email"
+                           class="form-control"
+                           placeholder="ornek@universite.edu.tr" />
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">
+                        Şifre
+                    </label>
+                    <input asp-for="Password"
+                           type="password"
+                           class="form-control"
+                           placeholder="En az 6 karakter" />
+                    <span asp-validation-for="Password"
+                          class="text-danger"></span>
+                </div>
+
+               
+                <div class="mb-3">
+                    <label asp-for="DepartmentId" class="form-label">
+                        Fakülte ve Bölüm
+                    </label>
+
+                    <select asp-for="DepartmentId" class="form-select">
+                        <option value="">Fakülte ve bölüm seçiniz</option>
+
+                        @foreach (var department in ViewBag.Departments)
+                        {
+                            <option value="@department.Id">
+                                @department.Faculty.Name - @department.Name
+                            </option>
+                        }
+                    </select>
+
+                    <span asp-validation-for="DepartmentId"
+                          class="text-danger"></span>
+                </div>
+
+
+                <div class="mb-4">
+                    <label asp-for="OfficeLocation"
+                           class="form-label">
+                        Ofis Konumu
+                    </label>
+                    <input asp-for="OfficeLocation"
+                           class="form-control"
+                           placeholder="Örn: Mühendislik Fakültesi / 205" />
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+                        Danışman Oluştur
+                    </button>
+
+                    <a asp-controller="Admin"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary px-4">
+                        Geri Dön
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+

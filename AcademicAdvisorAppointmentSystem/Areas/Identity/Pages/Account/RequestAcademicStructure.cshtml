@@ -1,0 +1,70 @@
+﻿@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model AcademicAdvisorAppointmentSystem.Areas.Identity.Pages.Account.RequestAcademicStructureModel
+
+@{
+    ViewData["Title"] = "Fakülte ve Bölüm Başvurusu";
+    ViewData["HideFooter"] = true;
+}
+
+<div class="container mt-4">
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+
+        <h2 class="mb-3">Fakülte ve Bölüm Başvurusu</h2>
+
+        <p>
+            Fakültenizi veya bölümünüzü listede bulamadıysanız başvuru yapabilirsiniz.
+        </p>
+
+        <form asp-page="./RequestAcademicStructure" method="post">
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.FirstName" class="form-label">Ad</label>
+                <input asp-for="Input.FirstName" class="form-control" />
+                <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.LastName" class="form-label">Soyad</label>
+                <input asp-for="Input.LastName" class="form-control" />
+                <span asp-validation-for="Input.LastName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label">E-posta</label>
+                <input asp-for="Input.Email" class="form-control" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.FacultyName" class="form-label">Fakülte adı</label>
+                <input asp-for="Input.FacultyName"
+                       class="form-control"
+                       placeholder="Örn. Sağlık Bilimleri Fakültesi" />
+                <span asp-validation-for="Input.FacultyName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Input.DepartmentName" class="form-label">Bölüm adı</label>
+                <input asp-for="Input.DepartmentName"
+                       class="form-control"
+                       placeholder="Örn. Beslenme ve Diyetetik" />
+                <span asp-validation-for="Input.DepartmentName" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Başvuru Gönder
+            </button>
+            <div class="text-center mt-4 text-muted small">
+                © 2026 - Akademik Danışman Randevu Sistemi
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

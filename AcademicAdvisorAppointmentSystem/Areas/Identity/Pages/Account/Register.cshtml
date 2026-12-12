@@ -1,0 +1,147 @@
+@page "/Identity/Account/Register"
+@model AcademicAdvisorAppointmentSystem.Areas.Identity.Pages.Account.RegisterModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Öğrenci Kaydı";
+}
+
+<style>
+    .register-wrapper {
+        max-width: 650px;
+        margin: 35px auto;
+    }
+
+    .register-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 35px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    }
+
+    .register-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+        .register-header h2 {
+            color: #172554;
+            font-weight: 800;
+        }
+
+        .register-header p {
+            color: #64748b;
+        }
+
+    .register-card .form-label {
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .register-card .form-control,
+    .register-card .form-select {
+        padding: 11px;
+        border-radius: 8px;
+    }
+
+    .register-button {
+        width: 100%;
+        padding: 12px;
+        background: #1e3a8a;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+        .register-button:hover {
+            background: #172554;
+            color: white;
+        }
+</style>
+
+<div class="register-wrapper">
+    <div class="register-card">
+
+        <div class="register-header">
+            <h2>Öğrenci Kaydı</h2>
+            <p>Akademik Danışman Randevu Sistemine Hoş Geldiniz</p>
+        </div>
+        @if (TempData["RequestSuccess"] != null)
+        {
+            <div class="alert alert-success mb-3">
+                @TempData["RequestSuccess"]
+            </div>
+        }
+        <form method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.FirstName" class="form-label">Ad</label>
+                <input asp-for="Input.FirstName" class="form-control" placeholder="Adınızı giriniz" />
+                <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.LastName" class="form-label">Soyad</label>
+                <input asp-for="Input.LastName" class="form-control" placeholder="Soyadınızı giriniz" />
+                <span asp-validation-for="Input.LastName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label">E-posta</label>
+                <input asp-for="Input.Email" class="form-control" placeholder="E-posta adresinizi giriniz" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.DepartmentId" class="form-label">
+                    Fakülte ve Bölüm
+                </label>
+
+                <select asp-for="Input.DepartmentId" class="form-select">
+                    <option value="">Fakülte ve bölüm seçiniz</option>
+
+                    @foreach (var department in Model.Departments)
+                    {
+                        <option value="@department.Id">
+                            @department.Faculty.Name - @department.Name
+                        </option>
+                    }
+                </select>
+
+                <span asp-validation-for="Input.DepartmentId" class="text-danger"></span>
+                <div class="mt-2">
+                    <a asp-page="./RequestAcademicStructure"
+                       class="text-decoration-none">
+                        Fakültem veya bölümüm listede yok
+                    </a>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label">Şifre</label>
+                <input asp-for="Input.Password" class="form-control" placeholder="Şifrenizi giriniz" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Input.ConfirmPassword" class="form-label">Şifre Tekrarı</label>
+                <input asp-for="Input.ConfirmPassword" class="form-control" placeholder="Şifrenizi tekrar giriniz" />
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="register-button">
+                Kayıt Ol
+            </button>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

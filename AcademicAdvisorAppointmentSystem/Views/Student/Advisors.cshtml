@@ -1,0 +1,53 @@
+﻿@model List<AcademicAdvisorAppointmentSystem.Models.Advisor>
+
+@{
+    ViewData["Title"] = "Danışmanlar";
+}
+
+<div class="container mt-4">
+    
+    </div>
+   
+    <h2 class="mb-4">Danışmanlarımız</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz kayıtlı danışman bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var advisor in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="fw-bold">
+                                @advisor.ApplicationUser.FirstName
+                                @advisor.ApplicationUser.LastName
+                            </h5>
+
+                            <p class="text-muted mb-2">
+                                @(advisor.DepartmentInfo?.Name ?? "Bölüm belirtilmemiş")
+                            </p>
+
+                            <p>
+                                <strong>Ofis:</strong>
+                                @(advisor.OfficeLocation ?? "Belirtilmemiş")
+                            </p>
+
+                            <a asp-controller="Student"
+                               asp-action="Availability"
+                               asp-route-advisorId="@advisor.Id"
+                               class="btn btn-primary">
+                                Uygun Saatleri Gör
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

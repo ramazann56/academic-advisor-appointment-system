@@ -1,0 +1,83 @@
+﻿@model List<AcademicAdvisorAppointmentSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Randevu Talepleri";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Gelen Randevu Talepleri</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Bekleyen randevu talebi bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Öğrenci</th>
+                    <th>Tarih</th>
+                    <th>Saat</th>
+                    <th>Açıklama</th>
+                    <th>Durum</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @item.Student.ApplicationUser.FirstName
+                            @item.Student.ApplicationUser.LastName
+                        </td>
+                        <td>@item.AppointmentDate.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            @item.Availability.StartTime.ToString("HH:mm")
+                            -
+                            @item.Availability.EndTime.ToString("HH:mm")
+                        </td>
+                        <td>@(item.Description ?? "Belirtilmemiş")</td>
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Onay Bekliyor
+                            </span>
+                        </td>
+                        <td>
+                            <form asp-controller="Advisor"
+                                  asp-action="ApproveAppointment"
+                                  method="post"
+                                  class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Onayla
+                                </button>
+                            </form>
+
+                            <form asp-controller="Advisor"
+                                  asp-action="RejectAppointment"
+                                  method="post"
+                                  class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Reddet
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <a asp-controller="Advisor"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Panele Geri Dön
+    </a>
+</div>

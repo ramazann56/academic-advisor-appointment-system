@@ -1,0 +1,76 @@
+﻿@model List<AcademicAdvisorAppointmentSystem.Models.AcademicStructureRequest>
+
+@{
+    ViewData["Title"] = "Fakülte ve Bölüm Başvuruları";
+}
+
+<div class="container mt-4">
+    <h2>Fakülte ve Bölüm Başvuruları</h2>
+    <p class="text-muted">
+        Öğrencilerin gönderdiği fakülte ve bölüm başvurularını buradan yönetebilirsiniz.
+    </p>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Bekleyen başvuru bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>E-posta</th>
+                        <th>Fakülte</th>
+                        <th>Bölüm</th>
+                        <th>Başvuru Tarihi</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@request.FirstName @request.LastName</td>
+                            <td>@request.Email</td>
+                            <td>@request.FacultyName</td>
+                            <td>@request.DepartmentName</td>
+                            <td>@request.RequestDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <form asp-action="ApproveAcademicStructureRequest"
+                                          method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@request.Id" />
+                                        <button type="submit" class="btn btn-success btn-sm">
+                                            Onayla
+                                        </button>
+                                    </form>
+
+                                    <form asp-action="RejectAcademicStructureRequest"
+                                          method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@request.Id" />
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Reddet
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

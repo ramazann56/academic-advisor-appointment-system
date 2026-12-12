@@ -1,0 +1,199 @@
+﻿@using AcademicAdvisorAppointmentSystem.Models
+
+@{
+    ViewData["Title"] = "Fakülte ve Bölüm Yönetimi";
+    var faculties = ViewBag.Faculties as List<Faculty>;
+    var departments = ViewBag.Departments as List<Department>;
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-2">Fakülte ve Bölüm Yönetimi</h2>
+
+    <p class="text-muted mb-4">
+        Üniversitedeki fakülteleri ve bu fakültelere bağlı bölümleri yönetin.
+    </p>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+
+                    <h4 class="mb-3">Yeni Fakülte Ekle</h4>
+
+                    <form asp-controller="Admin"
+                          asp-action="CreateFaculty"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label class="form-label">Fakülte Adı</label>
+
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   placeholder="Fakülte adını giriniz"
+                                   required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Fakülte Ekle
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+
+                    <h4 class="mb-3">Yeni Bölüm Ekle</h4>
+
+                    <form asp-controller="Admin"
+                          asp-action="CreateDepartment"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label class="form-label">Fakülte Seçiniz</label>
+
+                            <select name="facultyId"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">Fakülte seçiniz</option>
+
+                                @if (faculties != null)
+                                {
+                                    @foreach (var faculty in faculties)
+                                    {
+                                        <option value="@faculty.Id">
+                                            @faculty.Name
+                                        </option>
+                                    }
+                                }
+
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Bölüm Adı</label>
+
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   placeholder="Bölüm adını giriniz"
+                                   required />
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Bölüm Ekle
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr class="my-5" />
+
+    <h4 class="mb-3">Kayıtlı Fakülteler</h4>
+
+    @if (faculties != null && faculties.Any())
+    {
+        <div class="table-responsive mb-5">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fakülte Adı</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var faculty in faculties)
+                    {
+                        <tr>
+                            <td>@faculty.Id</td>
+                            <td>@faculty.Name</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted mb-5">
+            Henüz fakülte eklenmedi.
+        </p>
+    }
+
+    <h4 class="mb-3">Kayıtlı Bölümler</h4>
+
+    @if (departments != null && departments.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Bölüm Adı</th>
+                        <th>Bağlı Olduğu Fakülte</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var department in departments)
+                    {
+                        <tr>
+                            <td>@department.Id</td>
+                            <td>@department.Name</td>
+                            <td>@department.Faculty.Name</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">
+            Henüz bölüm eklenmedi.
+        </p>
+    }
+
+    <div class="mt-4">
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Admin Paneline Dön
+        </a>
+    </div>
+
+</div>
+

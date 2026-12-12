@@ -1,0 +1,297 @@
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Akademik Danışman Randevu Sistemi</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AcademicAdvisorAppointmentSystem.styles.css" asp-append-version="true" />
+
+    <style>
+            body {
+                margin: 0;
+                background-color: #f5f7fb;
+            }
+
+            .app-layout {
+                display: flex;
+                min-height: 100vh;
+            }
+
+            .sidebar {
+                width: 260px;
+                min-width: 260px;
+                background-color: #168F91;
+                color: white;
+                padding: 25px 15px;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .sidebar-brand {
+                font-size: 21px;
+                font-weight: bold;
+                color: white;
+                text-decoration: none;
+                padding: 10px 12px 30px;
+                border-bottom: 1px solid rgba(255,255,255,0.2);
+                margin-bottom: 20px;
+            }
+
+            .sidebar .nav-link {
+                color: rgba(255,255,255,0.85);
+                padding: 12px 15px;
+                border-radius: 7px;
+                margin-bottom: 5px;
+                transition: 0.2s;
+            }
+
+                .sidebar .nav-link:hover {
+                    background-color: rgba(255,255,255,0.18);
+                    color: white;
+                }
+
+                .sidebar .nav-link.active {
+                    background-color: white;
+                    color: #1769e0;
+                    font-weight: bold;
+                }
+
+            .main-area {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .topbar {
+                background-color: white;
+                min-height: 75px;
+                padding: 15px 30px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 20px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            }
+
+            .page-content {
+                padding: 30px;
+                flex: 1;
+            }
+
+            .app-footer {
+                background-color: white;
+                border-top: 1px solid #e5e7eb;
+                padding: 15px;
+                text-align: center;
+                color: #777;
+            }
+
+            @@media (max-width: 768px) {
+                .app-layout {
+                    flex-direction: column;
+                }
+
+                .sidebar {
+                    width: 100%;
+                    min-width: 100%;
+                    padding: 15px;
+                }
+
+                .sidebar-brand {
+                    padding-bottom: 15px;
+                    margin-bottom: 10px;
+                }
+
+                .topbar {
+                    padding: 15px;
+                    flex-wrap: wrap;
+                }
+
+                .page-content {
+                    padding: 18px;
+                }
+            }
+    </style>
+</head>
+
+<body>
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <div class="app-layout">
+
+            <aside class="sidebar">
+
+                <a class="sidebar-brand" asp-controller="Home" asp-action="Index">
+                    Akademik Danışman Sistemi
+                </a>
+
+                <ul class="navbar-nav">
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="Index">
+                                Yönetim Paneli
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="ManageStudents">
+                                Öğrenciler
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="ManageAdvisors">
+                                Danışmanlar
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="ManageAppointments">
+                                Randevular
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="ManageAcademicStructure">
+                                Fakülte ve Bölümler
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin"
+                               asp-action="ManageAcademicStructureRequests">
+                                Fakülte ve Bölüm Başvuruları
+                            </a>
+                        </li>
+                        
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="ManageProfile">
+                                Hesap Bilgilerim
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole("Advisor"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Advisor" asp-action="Index">
+                                Danışman Paneli
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Advisor" asp-action="AppointmentRequests">
+                                Randevu Talepleri
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Advisor" asp-action="Availability">
+                                Uygunluk Saatleri
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Advisor" asp-action="MyAppointments">
+                                Randevularım
+                            </a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Advisor" asp-action="Announcements">Duyurularım</a></li>
+                    }
+
+                    @if (User.IsInRole("Student"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Student" asp-action="Advisors">
+                                Danışmanlarımız
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Student" asp-action="MyAppointments">
+                                Randevularım
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Student" asp-action="Announcements">
+                                Duyurular
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </aside>
+
+            <div class="main-area">
+
+                <header class="topbar">
+                    <span class="text-dark">
+                        @User.Identity.Name
+                    </span>
+
+                    <form asp-area="Identity"
+                          asp-page="/Account/Logout"
+                          asp-route-returnUrl="/"
+                          method="post">
+                        <button type="submit" class="btn btn-outline-primary">
+                            Çıkış Yap
+                        </button>
+                    </form>
+                </header>
+
+                <main role="main" class="page-content">
+                    @RenderBody()
+                </main>
+
+                <footer class="app-footer">
+                    &copy; 2026 - Akademik Danışman Randevu Sistemi
+                </footer>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <header>
+            <nav class="navbar navbar-expand-lg navbar-dark shadow-sm mb-4" style="background-color: #168F91;">
+                <div class="container">
+
+                    <a class="navbar-brand fw-bold"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        Akademik Danışman Sistemi
+                    </a>
+
+                </div>
+            </nav>
+        </header>
+
+        <div class="container">
+            <main role="main" class="pb-4">
+                @RenderBody()
+            </main>
+        </div>
+
+        @if (ViewData["HideFooter"] as bool? != true)
+        {
+            <footer class="border-top footer text-muted py-3">
+                <div class="container text-center">
+                    &copy; 2026 - Akademik Danışman Randevu Sistemi
+                </div>
+            </footer>
+        }
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

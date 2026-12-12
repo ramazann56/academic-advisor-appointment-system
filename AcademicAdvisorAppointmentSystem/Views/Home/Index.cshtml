@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #168F91, #20B2AA);
+        color: white;
+        padding: 75px 30px;
+        border-radius: 18px;
+        text-align: center;
+        margin-top: 25px;
+    }
+
+        .hero-section h1 {
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            max-width: 750px;
+            margin: 0 auto 25px;
+        }
+
+    .home-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 28px;
+        height: 100%;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .home-icon {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .home-card h5 {
+        font-weight: 700;
+        color: #172554;
+    }
+
+    .home-card p {
+        color: #64748b;
+    }
+</style>
+
+<div class="hero-section">
+    <h1>Akademik Danışman Randevu Sistemi</h1>
+
+    <p>
+        Üniversitemizdeki öğrencilerin akademik danışmanlarıyla
+        kolayca iletişim kurmasını ve randevu oluşturmasını sağlayan
+        çevrim içi randevu sistemi.
+    </p>
+
+    @if (!User.Identity!.IsAuthenticated)
+    {
+        <a asp-area="Identity"
+           asp-page="/Account/Login"
+           class="btn btn-light btn-lg">
+            Sisteme Giriş Yap
+        </a>
+
+    }
+</div>
+
+<div class="row g-4 mt-4 mb-5">
+
+    <div class="col-md-4">
+        <div class="home-card">
+            <div class="home-icon">🎓</div>
+            <h5>Öğrenciler</h5>
+            <p>Danışmanları görüntüleyebilir, uygun saatleri inceleyebilir ve randevu talep edebilirsiniz.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="home-card">
+            <div class="home-icon">👨‍🏫</div>
+            <h5>Akademik Danışmanlar</h5>
+            <p>Uygunluk saatlerinizi belirleyebilir ve öğrencilerden gelen randevu taleplerini yönetebilirsiniz.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="home-card">
+            <div class="home-icon">🏛️</div>
+            <h5>Yönetim</h5>
+            <p>Fakülteleri, bölümleri, öğrenci ve danışman hesaplarını yönetebilirsiniz.</p>
+        </div>
+    </div>
+
+</div>

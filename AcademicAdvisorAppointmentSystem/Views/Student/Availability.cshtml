@@ -1,0 +1,90 @@
+﻿@model List<AcademicAdvisorAppointmentSystem.Models.Availability>
+
+@{
+    ViewData["Title"] = "Danışman Uygunluk Saatleri";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Danışman Uygunluk Saatleri</h2>
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <h5 class="text-muted mb-4">
+        Danışman: @ViewBag.AdvisorName
+    </h5>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Bu danışmanın henüz aktif uygunluk saati bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Başlangıç Tarihi</th>
+                        <th>Bitiş Tarihi</th>
+                        <th>Durum</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @item.StartTime.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+                            <td>
+                                @item.EndTime.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+                            <td>
+                                <span class="badge bg-success">Uygun</span>
+                            </td>
+                            <td>
+                                <form asp-controller="Student"
+                                      asp-action="BookAppointment"
+                                      method="post">
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="availabilityId"
+                                           value="@item.Id" />
+
+                                    <input type="text"
+                                           name="description"
+                                           class="form-control mb-2"
+                                           placeholder="Randevu açıklaması (isteğe bağlı)" />
+
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        Randevu Talep Et
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a asp-controller="Student"
+       asp-action="Advisors"
+       class="btn btn-outline-secondary">
+        Danışmanlara Geri Dön
+    </a>
+</div>

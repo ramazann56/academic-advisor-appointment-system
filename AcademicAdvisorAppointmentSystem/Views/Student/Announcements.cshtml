@@ -1,0 +1,42 @@
+﻿@model IEnumerable<AcademicAdvisorAppointmentSystem.Models.Announcement>
+
+@{
+    ViewData["Title"] = "Duyurular";
+}
+
+<div class="container">
+    <h2 class="mb-4">Duyurular</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Şu anda görüntüleyebileceğiniz bir duyuru bulunmuyor.
+        </div>
+    }
+    else
+    {
+        @foreach (var announcement in Model)
+        {
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5>@announcement.Title</h5>
+
+                    <p style="white-space: pre-wrap;">
+                        @announcement.Content
+                    </p>
+
+                    <p class="text-muted mb-1">
+                        Danışman:
+                        @announcement.Advisor?.ApplicationUser?.FirstName
+                        @announcement.Advisor?.ApplicationUser?.LastName
+                    </p>
+
+                    <small class="text-muted">
+                        Paylaşım tarihi:
+                        @announcement.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                    </small>
+                </div>
+            </div>
+        }
+    }
+</div>

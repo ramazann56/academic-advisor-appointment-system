@@ -1,0 +1,112 @@
+﻿@model List<AcademicAdvisorAppointmentSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Randevularım";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Randevularım</h2>
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz randevunuz bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Danışman</th>
+                        <th>Tarih</th>
+                        <th>Saat</th>
+                        <th>Açıklama</th>
+                        <th>Durum</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @item.Advisor.ApplicationUser.FirstName
+                                @item.Advisor.ApplicationUser.LastName
+                            </td>
+                            <td>
+                                @item.AppointmentDate.ToString("dd.MM.yyyy")
+                            </td>
+                            <td>
+                                @item.Availability.StartTime.ToString("HH:mm")
+                                -
+                                @item.Availability.EndTime.ToString("HH:mm")
+                            </td>
+                            <td>@(item.Description ?? "Belirtilmemiş")</td>
+                            <td>
+                                @if (item.Status == AcademicAdvisorAppointmentSystem.Models.AppointmentStatus.Approved)
+                                {
+                                    <span class="badge bg-success">Onaylandı</span>
+                                }
+                                else if (item.Status == AcademicAdvisorAppointmentSystem.Models.AppointmentStatus.Pending)
+                                {
+                                    <span class="badge bg-warning text-dark">Onay Bekliyor</span>
+                                }
+                                else if (item.Status == AcademicAdvisorAppointmentSystem.Models.AppointmentStatus.Rejected)
+                                {
+                                    <span class="badge bg-danger">Reddedildi</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">İptal Edildi</span>
+                                }
+                            </td>
+                            <td>
+                                @if ((item.Status == AcademicAdvisorAppointmentSystem.Models.AppointmentStatus.Pending ||
+                                      item.Status == AcademicAdvisorAppointmentSystem.Models.AppointmentStatus.Approved)
+                                      && item.AppointmentDate > DateTime.Now)
+                                {
+                                    <form asp-controller="Student"
+                                          asp-action="CancelAppointment"
+                                          method="post">
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@item.Id" />
+
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Randevuyu İptal Et
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">İşlem yok</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a asp-controller="Student"
+       asp-action="Advisors"
+       class="btn btn-outline-secondary">
+        Danışmanlara Geri Dön
+    </a>
+</div>

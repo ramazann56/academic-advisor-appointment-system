@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Danışman Paneli";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2 style="color: #172554; font-weight: 700;">
+            Hoş Geldiniz, @ViewBag.FirstName @ViewBag.LastName
+        </h2>
+        <p class="text-muted">
+            Danışman yönetim panelinize hoş geldiniz.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold">Bölümünüz</h5>
+                    <p class="text-muted mb-0">
+                        @(ViewBag.Department ?? "Henüz belirtilmedi")
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold">Ofis Konumunuz</h5>
+                    <p class="text-muted mb-0">
+                        @(ViewBag.OfficeLocation ?? "Henüz belirtilmedi")
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold">Randevu Talepleri</h5>
+                    <p class="text-muted">
+                        Öğrencilerden gelen randevu taleplerini yönetin.
+                    </p>
+                    <a asp-controller="Advisor"
+                       asp-action="AppointmentRequests"
+                       class="btn btn-primary">
+                        Talepleri Görüntüle
+                    </a>
+                </div>
+            </div>
+        </div>
+
+       
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold">Uygunluk Saatleri</h5>
+                    <p class="text-muted">
+                        Öğrencilerin randevu alabileceği saatleri belirleyin.
+                    </p>
+
+                    <a asp-controller="Advisor"
+                       asp-action="Availability"
+                       class="btn btn-primary">
+                        Saatlerimi Yönet
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold">Randevularım</h5>
+                    <p class="text-muted">
+                        Mevcut randevularınızı görüntüleyin.
+                    </p>
+                    <a asp-controller="Advisor"
+                       asp-action="MyAppointments"
+                       class="btn btn-primary">
+                        Randevularımı Gör
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
