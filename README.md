@@ -51,7 +51,7 @@ cd academic-advisor-appointment-system
 dotnet restore
 ```
 
-### 4. Install the Entity Framework tool
+### 4. Install Entity Framework tool
 
 ```bash
 dotnet tool install --global dotnet-ef --version 10.0.13
