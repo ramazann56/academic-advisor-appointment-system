@@ -51,7 +51,13 @@ cd academic-advisor-appointment-system
 dotnet restore
 ```
 
-### 4. Configure the administrator password
+### 4. Install Entity Framework Core tool
+
+```bash
+dotnet tool install --global dotnet-ef --version 10.0.13
+```
+
+### 5. Configure the administrator password
 
 ```bash
 dotnet user-secrets set "SeedAdmin:Password" "YOUR_STRONG_PASSWORD" --project AcademicAdvisorAppointmentSystem/AcademicAdvisorAppointmentSystem.csproj
@@ -63,19 +69,13 @@ Initial administrator email:
 
 `admin@akademik.test`
 
-### 5. Apply database migrations
+### 6. Apply database migrations
 
 ```bash
 dotnet ef database update --project AcademicAdvisorAppointmentSystem/AcademicAdvisorAppointmentSystem.csproj
 ```
 
-If the Entity Framework tool is not installed:
-
-```bash
-dotnet tool install --global dotnet-ef --version 10.0.13
-```
-
-### 6. Run the application
+### 7. Run the application
 
 ```bash
 dotnet run --project AcademicAdvisorAppointmentSystem/AcademicAdvisorAppointmentSystem.csproj
@@ -94,16 +94,21 @@ dotnet test
 ## Project Structure
 
 ```text
-AcademicAdvisorAppointmentSystem/
+academic-advisor-appointment-system/
 ├── AcademicAdvisorAppointmentSystem/
 │   ├── Areas/
 │   ├── Controllers/
 │   ├── Data/
 │   ├── Models/
 │   ├── Views/
-│   └── wwwroot/
-├── AcademicAdvisorAppointmentSystem.Tests/
-└── AcademicAdvisorAppointmentSystem.slnx
+│   ├── wwwroot/
+│   ├── AcademicAdvisorAppointmentSystem.Tests/
+│   │   └── AcademicAdvisorAppointmentSystem.Tests.csproj
+│   └── AcademicAdvisorAppointmentSystem.csproj
+├── AcademicAdvisorAppointmentSystem.slnx
+├── .gitignore
+├── README.md
+└── PROPOSAL.md
 ```
 
 ## Security
