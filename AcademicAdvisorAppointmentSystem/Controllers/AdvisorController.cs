@@ -243,7 +243,7 @@ namespace AcademicAdvisorAppointmentSystem.Controllers
                 return NotFound("Bekleyen randevu talebi bulunamadı.");
 
             appointment.Status = AppointmentStatus.Approved;
-
+            appointment.ConfirmationEmailPending = true;
             await _context.SaveChangesAsync();
 
             TempData["Success"] = "Randevu talebi onaylandı.";

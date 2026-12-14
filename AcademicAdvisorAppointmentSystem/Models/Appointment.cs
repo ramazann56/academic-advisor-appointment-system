@@ -1,4 +1,5 @@
 ﻿
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace AcademicAdvisorAppointmentSystem.Models
@@ -28,6 +29,17 @@ namespace AcademicAdvisorAppointmentSystem.Models
         public string? Description { get; set; }
 
         public AppointmentStatus Status { get; set; } = AppointmentStatus.Pending;
+
+        // E-posta takip alanları
+        public bool ConfirmationEmailPending { get; set; } = false;
+
+        public bool ConfirmationEmailSent { get; set; } = false;
+
+        public bool ReminderEmailSent { get; set; } = false;
+
+        public DateTime? ConfirmationEmailSentAt { get; set; }
+
+        public DateTime? ReminderEmailSentAt { get; set; }
     }
 
     public enum AppointmentStatus

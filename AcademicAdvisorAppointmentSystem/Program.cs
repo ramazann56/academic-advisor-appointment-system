@@ -1,4 +1,4 @@
-
+using AcademicAdvisorAppointmentSystem.Services;
 using AcademicAdvisorAppointmentSystem.Data;
 using AcademicAdvisorAppointmentSystem.Models;
 using Microsoft.AspNetCore.Identity;
@@ -23,6 +23,12 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
+builder.Services.Configure<EmailSettings>(
+    builder.Configuration.GetSection("EmailSettings"));
+
+builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
+
+builder.Services.AddHostedService<AppointmentEmailBackgroundService>();
 
 var app = builder.Build();
 

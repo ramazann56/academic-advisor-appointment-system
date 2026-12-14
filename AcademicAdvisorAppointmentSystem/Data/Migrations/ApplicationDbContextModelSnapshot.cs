@@ -17,7 +17,7 @@ namespace AcademicAdvisorAppointmentSystem.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.13")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -64,32 +64,6 @@ namespace AcademicAdvisorAppointmentSystem.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("AcademicStructureRequests");
-                });
-
-            modelBuilder.Entity("AcademicAdvisorAppointmentSystem.Models.AdminRegistrationRequest", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("ApplicationUserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<DateTime>("RequestDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ApplicationUserId");
-
-                    b.ToTable("AdminRegistrationRequests");
                 });
 
             modelBuilder.Entity("AcademicAdvisorAppointmentSystem.Models.Advisor", b =>
@@ -249,8 +223,23 @@ namespace AcademicAdvisorAppointmentSystem.Data.Migrations
                     b.Property<int>("AvailabilityId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("ConfirmationEmailPending")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ConfirmationEmailSent")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ConfirmationEmailSentAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("ReminderEmailSent")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ReminderEmailSentAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -503,17 +492,6 @@ namespace AcademicAdvisorAppointmentSystem.Data.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
-                });
-
-            modelBuilder.Entity("AcademicAdvisorAppointmentSystem.Models.AdminRegistrationRequest", b =>
-                {
-                    b.HasOne("AcademicAdvisorAppointmentSystem.Models.ApplicationUser", "ApplicationUser")
-                        .WithMany()
-                        .HasForeignKey("ApplicationUserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("ApplicationUser");
                 });
 
             modelBuilder.Entity("AcademicAdvisorAppointmentSystem.Models.Advisor", b =>
