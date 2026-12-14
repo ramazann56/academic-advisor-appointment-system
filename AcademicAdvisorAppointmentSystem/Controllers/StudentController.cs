@@ -26,10 +26,25 @@ namespace AcademicAdvisorAppointmentSystem.Controllers
         // Danışmanları ve aktif uygunluk saatlerini listele
         public async Task<IActionResult> Advisors()
         {
+            var userId = _userManager.GetUserId(User);
+
+            var student = await _context.Students
+                .FirstOrDefaultAsync(s => s.ApplicationUserId == userId);
+
+            if (student == null)
+            {
+                return NotFound("Öğrenci kaydı bulunamadı.");
+            }
+
+            if (student.DepartmentId == null)
+            {
+                return View(new List<Advisor>());
+            }
+
             var advisors = await _context.Advisors
                 .Include(a => a.ApplicationUser)
                 .Include(a => a.DepartmentInfo)
-                .Where(a => a.DepartmentId != null)
+                .Where(a => a.DepartmentId == student.DepartmentId)
                 .ToListAsync();
 
             return View(advisors);
@@ -39,18 +54,32 @@ namespace AcademicAdvisorAppointmentSystem.Controllers
         // Seçilen danışmanın uygunluk saatlerini göster
         public async Task<IActionResult> Availability(int advisorId)
         {
+            var userId = _userManager.GetUserId(User);
+
+            var student = await _context.Students
+                .FirstOrDefaultAsync(s => s.ApplicationUserId == userId);
+
+            if (student == null)
+            {
+                return NotFound("Öğrenci kaydı bulunamadı.");
+            }
+
             var advisor = await _context.Advisors
                 .Include(a => a.ApplicationUser)
-                .FirstOrDefaultAsync(a => a.Id == advisorId);
+                .FirstOrDefaultAsync(a =>
+                    a.Id == advisorId &&
+                    student.DepartmentId != null &&
+                    a.DepartmentId == student.DepartmentId);
 
             if (advisor == null)
             {
-                return NotFound("Danışman bulunamadı.");
+                return NotFound("Bu danışmana erişim yetkiniz bulunmuyor.");
             }
 
             ViewBag.AdvisorName =
                 advisor.ApplicationUser.FirstName + " " +
                 advisor.ApplicationUser.LastName;
+
             var availabilities = await _context.Availabilities
                 .Where(a =>
                     a.AdvisorId == advisorId &&
@@ -86,10 +115,14 @@ namespace AcademicAdvisorAppointmentSystem.Controllers
             }
 
             var availability = await _context.Availabilities
-                .FirstOrDefaultAsync(a =>
-                    a.Id == availabilityId &&
-                    a.IsActive &&
-                    a.EndTime > DateTime.Now);
+    .FirstOrDefaultAsync(a =>
+        a.Id == availabilityId &&
+        a.IsActive &&
+        a.EndTime > DateTime.Now &&
+        student.DepartmentId != null &&
+        _context.Advisors.Any(ad =>
+            ad.Id == a.AdvisorId &&
+            ad.DepartmentId == student.DepartmentId));
 
             if (availability == null)
             {

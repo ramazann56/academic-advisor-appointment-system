@@ -224,10 +224,18 @@ public class UnitTest1
         using var context = CreateDbContext();
 
         context.Students.Add(new Student
-        {
-            Id = 1,
-            ApplicationUserId = "student-user-1"
-        });
+{
+    Id = 1,
+    ApplicationUserId = "student-user-1",
+    DepartmentId = 1
+});
+
+context.Advisors.Add(new Advisor
+{
+    Id = 1,
+    ApplicationUserId = "advisor-user-1",
+    DepartmentId = 1
+});
 
         var startTime = DateTime.Now.AddDays(2);
 
@@ -370,10 +378,18 @@ public class UnitTest1
         using var context = CreateDbContext();
 
         context.Students.Add(new Student
-        {
-            Id = 1,
-            ApplicationUserId = "student-user-1"
-        });
+{
+    Id = 1,
+    ApplicationUserId = "student-user-1",
+    DepartmentId = 1
+});
+
+context.Advisors.Add(new Advisor
+{
+    Id = 1,
+    ApplicationUserId = "advisor-user-1",
+    DepartmentId = 1
+});
 
         var startTime = DateTime.Now.AddDays(2);
 
