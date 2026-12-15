@@ -259,16 +259,21 @@
                           class="text-danger"></span>
                 </div>
 
-                <div class="remember-row">
-                    <div class="form-check">
-                        <input asp-for="Input.RememberMe"
-                               class="form-check-input" />
-                        <label asp-for="Input.RememberMe"
-                               class="form-check-label">
-                            Beni hatırla
-                        </label>
-                    </div>
-                </div>
+               <div class="remember-row">
+    <div class="form-check">
+        <input asp-for="Input.RememberMe"
+               class="form-check-input" />
+        <label asp-for="Input.RememberMe"
+               class="form-check-label">
+            Beni hatırla
+        </label>
+    </div>
+
+    <a asp-page="./ForgotPassword"
+       class="forgot-password-link">
+        Şifremi Unuttum?
+    </a>
+</div>
 
                 <button type="submit" class="login-button">
                     Giriş Yap
