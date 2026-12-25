@@ -21,7 +21,8 @@ namespace AcademicAdvisorAppointmentSystem.Models
         public Department? DepartmentInfo { get; set; }
 
         public string? OfficeLocation { get; set; }
-    
+
+        public DateTime? LastDailyScheduleEmailSentDate { get; set; }
         public ICollection<Announcement> Announcements { get; set; } = new List<Announcement>();
     }
 }

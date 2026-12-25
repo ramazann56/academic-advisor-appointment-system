@@ -1,0 +1,67 @@
+﻿@model List<AcademicAdvisorAppointmentSystem.Models.Student>
+
+@{
+    ViewData["Title"] = "Öğrencilerim";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Bölümümdeki Öğrenciler</h2>
+
+    <p class="text-muted">
+        Yalnızca sorumlu olduğunuz bölümdeki öğrenciler listelenir.
+    </p>
+
+    <a asp-action="CreateStudent" class="btn btn-primary mb-3">
+        Yeni Öğrenci Oluştur
+    </a>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Bölümünüzde henüz öğrenci bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>E-posta</th>
+                        <th>Öğrenci Numarası</th>
+                        <th>Danışman</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model)
+                    {
+                        <tr>
+                            <td>
+                                @student.ApplicationUser.FirstName
+                                @student.ApplicationUser.LastName
+                            </td>
+                            <td>@student.ApplicationUser.Email</td>
+                            <td>@student.ApplicationUser.StudentNumber</td>
+                            <td>
+                                @if (student.Advisor?.ApplicationUser != null)
+                                {
+                                    @student.Advisor.ApplicationUser.FirstName
+                                    @student.Advisor.ApplicationUser.LastName
+                                }
+                                else
+                                {
+                                    <span class="text-warning">Danışman atanmamış</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        Bölüm Yöneticisi Paneline Dön
+    </a>
+</div>

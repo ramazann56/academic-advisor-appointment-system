@@ -1,0 +1,46 @@
+﻿@model IEnumerable<AcademicAdvisorAppointmentSystem.Models.Advisor>
+
+@{
+    ViewData["Title"] = "Danışmanlarım";
+}
+
+<div class="container mt-4">
+    <h2>Bölümümdeki Danışmanlar</h2>
+
+    <p class="text-muted">
+        Yalnızca sorumlu olduğunuz bölümdeki danışmanlar listelenir.
+    </p>
+
+    <a asp-action="CreateAdvisor" class="btn btn-primary mb-3">
+        Yeni Danışman Oluştur
+    </a>
+
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Ad Soyad</th>
+                <th>E-posta</th>
+                <th>Ofis Konumu</th>
+                <th>Bölüm</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var advisor in Model)
+            {
+                <tr>
+                    <td>
+                        @advisor.ApplicationUser.FirstName
+                        @advisor.ApplicationUser.LastName
+                    </td>
+                    <td>@advisor.ApplicationUser.Email</td>
+                    <td>@advisor.OfficeLocation</td>
+                    <td>@advisor.DepartmentInfo?.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Panele Dön
+    </a>
+</div>

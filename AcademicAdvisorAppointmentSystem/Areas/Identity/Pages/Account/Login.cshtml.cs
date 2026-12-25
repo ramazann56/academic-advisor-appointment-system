@@ -62,6 +62,18 @@ namespace AcademicAdvisorAppointmentSystem.Areas.Identity.Pages.Account
                 var loggedInUser = await _signInManager.UserManager.FindByEmailAsync(Input.Email);
 
                 if (loggedInUser != null &&
+    await _signInManager.UserManager.IsInRoleAsync(loggedInUser, "SuperAdmin"))
+                {
+                    return RedirectToAction("Index", "SuperAdmin");
+                }
+
+                if (loggedInUser != null &&
+                    await _signInManager.UserManager.IsInRoleAsync(loggedInUser, "DepartmentAdmin"))
+                {
+                    return RedirectToAction("Index", "DepartmentAdmin");
+                }
+
+                if (loggedInUser != null &&
                     await _signInManager.UserManager.IsInRoleAsync(loggedInUser, "Admin"))
                 {
                     return RedirectToAction("Index", "Admin");

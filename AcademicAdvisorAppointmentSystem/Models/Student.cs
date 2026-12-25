@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace AcademicAdvisorAppointmentSystem.Models
 {
@@ -16,5 +15,10 @@ namespace AcademicAdvisorAppointmentSystem.Models
         public int? DepartmentId { get; set; }
 
         public Department? Department { get; set; }
+
+        // Öğrencinin atanmış danışmanı
+        public int? AdvisorId { get; set; }
+
+        public Advisor? Advisor { get; set; }
     }
 }

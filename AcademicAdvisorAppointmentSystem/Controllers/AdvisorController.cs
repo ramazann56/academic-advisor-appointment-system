@@ -50,6 +50,26 @@ namespace AcademicAdvisorAppointmentSystem.Controllers
         }
 
         // Danışmanın uygunluk saatlerini görüntüle
+        // Danışmana atanmış öğrencileri görüntüle
+        public async Task<IActionResult> MyStudents()
+        {
+            var userId = _userManager.GetUserId(User);
+
+            var advisor = await _context.Advisors
+                .FirstOrDefaultAsync(a => a.ApplicationUserId == userId);
+
+            if (advisor == null)
+                return NotFound("Danışman kaydı bulunamadı.");
+
+            var students = await _context.Students
+                .Include(s => s.ApplicationUser)
+                .Include(s => s.Department)
+                .Where(s => s.AdvisorId == advisor.Id)
+                .OrderBy(s => s.ApplicationUser.LastName)
+                .ToListAsync();
+
+            return View(students);
+        }
         public async Task<IActionResult> Availability()
         {
             var userId = _userManager.GetUserId(User);

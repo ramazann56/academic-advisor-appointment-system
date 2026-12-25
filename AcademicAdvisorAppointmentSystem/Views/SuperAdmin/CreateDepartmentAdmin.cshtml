@@ -1,0 +1,81 @@
+﻿@using AcademicAdvisorAppointmentSystem.Models
+@model AcademicAdvisorAppointmentSystem.ViewModels.CreateDepartmentAdminViewModel
+
+@{
+    ViewData["Title"] = "Bölüm Yöneticisi Oluştur";
+    var departments = ViewBag.Departments as List<Department>
+        ?? new List<Department>();
+}
+
+<div class="container mt-4">
+    <h2>Bölüm Yöneticisi Oluştur</h2>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+
+            <form asp-action="CreateDepartmentAdmin" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label">Ad</label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LastName" class="form-label">Soyad</label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">E-posta</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Geçici Şifre</label>
+                    <input asp-for="Password" type="password"
+                           class="form-control" />
+                    <span asp-validation-for="Password"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DepartmentId" class="form-label">
+                        Yönetilecek Bölüm
+                    </label>
+
+                    <select asp-for="DepartmentId" class="form-select">
+                        <option value="">Bölüm seçiniz</option>
+
+                        @foreach (var department in departments)
+                        {
+                            <option value="@department.Id">
+                                @department.Faculty.Name - @department.Name
+                            </option>
+                        }
+                    </select>
+
+                    <span asp-validation-for="DepartmentId"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Bölüm Yöneticisi Oluştur
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Geri Dön
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -36,7 +36,7 @@ namespace AcademicAdvisorAppointmentSystem.Controllers
                 return NotFound("Öğrenci kaydı bulunamadı.");
             }
 
-            if (student.DepartmentId == null)
+            if (student.AdvisorId == null)
             {
                 return View(new List<Advisor>());
             }
@@ -44,7 +44,7 @@ namespace AcademicAdvisorAppointmentSystem.Controllers
             var advisors = await _context.Advisors
                 .Include(a => a.ApplicationUser)
                 .Include(a => a.DepartmentInfo)
-                .Where(a => a.DepartmentId == student.DepartmentId)
+                .Where(a => a.Id == student.AdvisorId)
                 .ToListAsync();
 
             return View(advisors);
@@ -68,8 +68,8 @@ namespace AcademicAdvisorAppointmentSystem.Controllers
                 .Include(a => a.ApplicationUser)
                 .FirstOrDefaultAsync(a =>
                     a.Id == advisorId &&
-                    student.DepartmentId != null &&
-                    a.DepartmentId == student.DepartmentId);
+                    student.AdvisorId != null &&
+a.Id == student.AdvisorId);
 
             if (advisor == null)
             {
@@ -119,10 +119,8 @@ namespace AcademicAdvisorAppointmentSystem.Controllers
         a.Id == availabilityId &&
         a.IsActive &&
         a.EndTime > DateTime.Now &&
-        student.DepartmentId != null &&
-        _context.Advisors.Any(ad =>
-            ad.Id == a.AdvisorId &&
-            ad.DepartmentId == student.DepartmentId));
+        student.AdvisorId != null &&
+a.AdvisorId == student.AdvisorId);
 
             if (availability == null)
             {

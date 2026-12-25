@@ -1,0 +1,77 @@
+﻿@model AcademicAdvisorAppointmentSystem.ViewModels.CreateDepartmentStudentViewModel
+@using AcademicAdvisorAppointmentSystem.Models
+
+@{
+    ViewData["Title"] = "Yeni Öğrenci Oluştur";
+    var advisors = ViewBag.Advisors as List<Advisor>;
+}
+
+<div class="container mt-4">
+    <h2>Yeni Öğrenci Oluştur</h2>
+
+    <p class="text-muted">
+        Öğrenci, sorumlu olduğunuz bölüme otomatik olarak kaydedilecektir.
+    </p>
+
+    <form asp-action="CreateStudent" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="FirstName" class="form-label">Ad</label>
+            <input asp-for="FirstName" class="form-control" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="LastName" class="form-label">Soyad</label>
+            <input asp-for="LastName" class="form-control" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">E-posta</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">Şifre</label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StudentNumber" class="form-label">Öğrenci Numarası</label>
+            <input asp-for="StudentNumber" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AdvisorId" class="form-label">Danışman</label>
+            <select asp-for="AdvisorId" class="form-select">
+                <option value="">Danışman seçiniz</option>
+                @if (advisors != null)
+                {
+                    @foreach (var advisor in advisors)
+                    {
+                        <option value="@advisor.Id">
+                            @advisor.ApplicationUser.FirstName
+                            @advisor.ApplicationUser.LastName
+                            (@advisor.ApplicationUser.Email)
+                        </option>
+                    }
+                }
+            </select>
+            <span asp-validation-for="AdvisorId" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Öğrenciyi Oluştur
+        </button>
+
+        <a asp-action="ManageStudents" class="btn btn-secondary">
+            Geri Dön
+        </a>
+    </form>
+</div>

@@ -1,0 +1,107 @@
+﻿@using AcademicAdvisorAppointmentSystem.Models
+
+@{
+    ViewData["Title"] = "Fakülte ve Bölüm Yönetimi";
+
+    var faculties = ViewBag.Faculties as List<Faculty> ?? new List<Faculty>();
+    var departments = ViewBag.Departments as List<Department> ?? new List<Department>();
+}
+
+<div class="container mt-4">
+    <h2>Fakülte ve Bölüm Yönetimi</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h4>Yeni Fakülte Ekle</h4>
+
+            <form asp-action="CreateFaculty" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Fakülte Adı</label>
+                    <input type="text" name="name" class="form-control"
+                           maxlength="150" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Fakülte Ekle
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h4>Yeni Bölüm Ekle</h4>
+
+            <form asp-action="CreateDepartment" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Bölüm Adı</label>
+                    <input type="text" name="name" class="form-control"
+                           maxlength="150" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fakülte</label>
+                    <select name="facultyId" class="form-select" required>
+                        <option value="">Fakülte seçiniz</option>
+
+                        @foreach (var faculty in faculties)
+                        {
+                            <option value="@faculty.Id">@faculty.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Bölüm Ekle
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mt-4 mb-4">
+        <div class="card-body">
+            <h4>Kayıtlı Fakülteler ve Bölümler</h4>
+
+            @foreach (var faculty in faculties)
+            {
+                <div class="border rounded p-3 mt-3">
+                    <h5>@faculty.Name</h5>
+
+                    @{
+                        var facultyDepartments = departments
+                            .Where(d => d.FacultyId == faculty.Id)
+                            .ToList();
+                    }
+
+                    @if (facultyDepartments.Any())
+                    {
+                        <ul>
+                            @foreach (var department in facultyDepartments)
+                            {
+                                <li>@department.Name</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Henüz bölüm eklenmemiş.</p>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

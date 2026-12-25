@@ -227,7 +227,8 @@ public class UnitTest1
 {
     Id = 1,
     ApplicationUserId = "student-user-1",
-    DepartmentId = 1
+    DepartmentId = 1,
+    AdvisorId = 1
 });
 
 context.Advisors.Add(new Advisor
@@ -381,7 +382,8 @@ context.Advisors.Add(new Advisor
 {
     Id = 1,
     ApplicationUserId = "student-user-1",
-    DepartmentId = 1
+    DepartmentId = 1,
+ AdvisorId = 1
 });
 
 context.Advisors.Add(new Advisor

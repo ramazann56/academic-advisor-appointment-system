@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Bölüm Yöneticisi Paneli";
+}
+
+<div class="container mt-4">
+    <h2>Bölüm Yöneticisi Paneli</h2>
+
+    <p class="text-muted">
+        Yalnızca sorumlu olduğunuz bölümün işlemlerini buradan yönetebilirsiniz.
+    </p>
+
+    <div class="alert alert-primary">
+        <strong>Fakülte:</strong> @ViewBag.FacultyName
+        <br />
+        <strong>Bölüm:</strong> @ViewBag.DepartmentName
+    </div>
+
+    <div class="mt-4 d-flex flex-column align-items-start gap-3">
+        <a asp-controller="DepartmentAdmin"
+           asp-action="CreateAdvisor"
+           class="btn btn-primary">
+            Yeni Danışman Oluştur
+        </a>
+
+        <a asp-controller="DepartmentAdmin"
+           asp-action="ManageAdvisors"
+           class="btn btn-info">
+            Danışmanlarımı Yönet
+        </a>
+        <a asp-controller="DepartmentAdmin"
+           asp-action="ManageStudents"
+           class="btn btn-success">
+            Öğrencilerimi Yönet
+        </a>
+        <a asp-controller="DepartmentAdmin"
+           asp-action="ImportStudents"
+           class="btn btn-warning">
+            Excel ile Toplu Öğrenci Ekle
+        </a>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Öğrenci Sayısı</h5>
+                    <h2>@ViewBag.StudentCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Danışman Sayısı</h5>
+                    <h2>@ViewBag.AdvisorCount</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

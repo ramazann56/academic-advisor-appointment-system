@@ -1,0 +1,56 @@
+﻿@model List<AcademicAdvisorAppointmentSystem.Models.Student>
+
+@{
+    ViewData["Title"] = "Öğrencilerim";
+}
+
+<div class="container mt-4">
+    <h2>Öğrencilerim</h2>
+    <p class="text-muted">Size atanmış öğrencilerin listesi.</p>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz size atanmış öğrenci bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>E-posta</th>
+                        <th>Öğrenci Numarası</th>
+                        <th>Bölüm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model)
+                    {
+                        <tr>
+                            <td>
+                                @student.ApplicationUser.FirstName
+                                @student.ApplicationUser.LastName
+                            </td>
+                            <td>@student.ApplicationUser.Email</td>
+                            <td>
+                                @(student.ApplicationUser.StudentNumber ?? "-")
+                            </td>
+                            <td>
+                                @(student.Department?.Name ?? "-")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a asp-controller="Advisor"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Panele Dön
+    </a>
+</div>

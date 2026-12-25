@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Fakülte Sorumlusu Paneli";
+}
+
+<div class="container mt-4">
+    <h2>Fakülte Sorumlusu Paneli</h2>
+
+    <p class="text-muted">
+        Üniversitenin akademik yapısını ve bölüm yöneticilerini buradan yönetebilirsiniz.
+    </p>
+
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Fakülteler</h5>
+                    <h2>@ViewBag.FacultyCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Bölümler</h5>
+                    <h2>@ViewBag.DepartmentCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Bölüm Yöneticileri</h5>
+                    <h2>@ViewBag.DepartmentAdminCount</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body">
+            <h5>Akademik Yapı Yönetimi</h5>
+            <p>Fakülte ve bölüm kayıtlarını yönetin.</p>
+
+            <a asp-controller="SuperAdmin"
+               asp-action="ManageAcademicStructure"
+               class="btn btn-primary">
+                Fakülte ve Bölümleri Yönet
+            </a>
+        </div>
+    </div>
+    <div class="card shadow-sm mt-3">
+        <div class="card-body">
+            <h5>Bölüm Yöneticisi Yönetimi</h5>
+            <p>Yeni bölüm yöneticisi oluşturun ve bir bölüme atayın.</p>
+
+            <a asp-controller="SuperAdmin"
+               asp-action="CreateDepartmentAdmin"
+               class="btn btn-primary">
+                Bölüm Yöneticisi Oluştur
+            </a>
+        </div>
+    </div>
+</div>

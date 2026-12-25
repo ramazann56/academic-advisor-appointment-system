@@ -26,6 +26,7 @@ namespace AcademicAdvisorAppointmentSystem.Services
                 try
                 {
                     await CheckAppointmentsAsync(stoppingToken);
+                    await SendDailyScheduleEmailsAsync(stoppingToken);
                 }
                 catch (OperationCanceledException)
                     when (stoppingToken.IsCancellationRequested)
@@ -153,6 +154,108 @@ namespace AcademicAdvisorAppointmentSystem.Services
                         ex,
                         "Could not send email for appointment {Id}.",
                         appointment.Id);
+                }
+            }
+        }
+
+        private async Task SendDailyScheduleEmailsAsync(
+            CancellationToken cancellationToken)
+        {
+            var now = DateTime.Now;
+
+            if (now.Hour < 18)
+                return;
+
+            using var scope = _scopeFactory.CreateScope();
+
+            var context = scope.ServiceProvider
+                .GetRequiredService<ApplicationDbContext>();
+
+            var emailSender = scope.ServiceProvider
+                .GetRequiredService<IEmailSender>();
+
+            var tomorrow = DateTime.Today.AddDays(1);
+            var dayAfterTomorrow = tomorrow.AddDays(1);
+
+            var advisors = await context.Advisors
+                .Include(a => a.ApplicationUser)
+                .Where(a =>
+                    a.LastDailyScheduleEmailSentDate == null ||
+                    a.LastDailyScheduleEmailSentDate.Value.Date < DateTime.Today)
+                .ToListAsync(cancellationToken);
+
+            foreach (var advisor in advisors)
+            {
+                var email = advisor.ApplicationUser?.Email;
+
+                if (string.IsNullOrWhiteSpace(email))
+                    continue;
+
+                try
+                {
+                    var appointments = await context.Appointments
+                        .Include(a => a.Student)
+                            .ThenInclude(s => s.ApplicationUser)
+                        .Where(a =>
+                            a.AdvisorId == advisor.Id &&
+                            (a.Status == AppointmentStatus.Pending ||
+                             a.Status == AppointmentStatus.Approved) &&
+                            a.AppointmentDate >= tomorrow &&
+                            a.AppointmentDate < dayAfterTomorrow)
+                        .OrderBy(a => a.AppointmentDate)
+                        .ToListAsync(cancellationToken);
+
+                    var rows = string.Join("", appointments.Select(a =>
+                        $"""
+                        <tr>
+                            <td>{System.Net.WebUtility.HtmlEncode(
+                                (a.Student?.ApplicationUser?.FirstName ?? "") + " " +
+                                (a.Student?.ApplicationUser?.LastName ?? ""))}</td>
+                            <td>{a.AppointmentDate:HH:mm}</td>
+                            <td>{(a.Status == AppointmentStatus.Approved ? "Onaylandı" : "Bekliyor")}</td>
+                            <td>{System.Net.WebUtility.HtmlEncode(a.Description ?? "")}</td>
+                        </tr>
+                        """));
+
+                    if (appointments.Count == 0)
+                    {
+                        rows = """
+                            <tr>
+                                <td colspan="4">Yarın için randevu bulunmuyor.</td>
+                            </tr>
+                            """;
+                    }
+
+                    var body = $"""
+                        <h2>Yarınki Randevu Programınız</h2>
+                        <p>{tomorrow:dd.MM.yyyy} tarihli randevularınız:</p>
+                        <table border="1" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <th>Öğrenci</th>
+                                <th>Saat</th>
+                                <th>Durum</th>
+                                <th>Açıklama</th>
+                            </tr>
+                            {rows}
+                        </table>
+                        """;
+
+                    await emailSender.SendEmailAsync(
+                        email,
+                        "Yarınki Randevu Programınız",
+                        body,
+                        cancellationToken);
+
+                    advisor.LastDailyScheduleEmailSentDate = DateTime.Today;
+
+                    await context.SaveChangesAsync(cancellationToken);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(
+                        ex,
+                        "Danışmana günlük randevu e-postası gönderilemedi. Danışman ID: {Id}",
+                        advisor.Id);
                 }
             }
         }

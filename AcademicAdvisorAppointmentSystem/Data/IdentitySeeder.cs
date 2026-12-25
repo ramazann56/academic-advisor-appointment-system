@@ -10,13 +10,26 @@ namespace AcademicAdvisorAppointmentSystem.Data
         {
             var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
-            string[] roles = { "Student", "Advisor", "Admin" };
+            string[] roles =
+            {
+                "Student",
+                "Advisor",
+                "Admin",
+                "SuperAdmin",
+                "DepartmentAdmin"
+            };
 
             foreach (var role in roles)
             {
                 if (!await roleManager.RoleExistsAsync(role))
                 {
-                    await roleManager.CreateAsync(new IdentityRole(role));
+                    var result = await roleManager.CreateAsync(new IdentityRole(role));
+
+                    if (!result.Succeeded)
+                    {
+                        throw new InvalidOperationException(
+                            string.Join(", ", result.Errors.Select(e => e.Description)));
+                    }
                 }
             }
         }
@@ -53,9 +66,9 @@ namespace AcademicAdvisorAppointmentSystem.Data
                 }
             }
 
-            if (!await userManager.IsInRoleAsync(user, "Admin"))
+            if (!await userManager.IsInRoleAsync(user, "SuperAdmin"))
             {
-                var roleResult = await userManager.AddToRoleAsync(user, "Admin");
+                var roleResult = await userManager.AddToRoleAsync(user, "SuperAdmin");
 
                 if (!roleResult.Succeeded)
                 {

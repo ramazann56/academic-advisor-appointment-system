@@ -84,6 +84,9 @@ namespace AcademicAdvisorAppointmentSystem.Data.Migrations
                     b.Property<int?>("DepartmentId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("LastDailyScheduleEmailSentDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("OfficeLocation")
                         .HasColumnType("nvarchar(max)");
 
@@ -311,6 +314,32 @@ namespace AcademicAdvisorAppointmentSystem.Data.Migrations
                     b.ToTable("Departments");
                 });
 
+            modelBuilder.Entity("AcademicAdvisorAppointmentSystem.Models.DepartmentAdmin", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ApplicationUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("DepartmentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId")
+                        .IsUnique();
+
+                    b.HasIndex("DepartmentId")
+                        .IsUnique();
+
+                    b.ToTable("DepartmentAdmins");
+                });
+
             modelBuilder.Entity("AcademicAdvisorAppointmentSystem.Models.Faculty", b =>
                 {
                     b.Property<int>("Id")
@@ -340,6 +369,9 @@ namespace AcademicAdvisorAppointmentSystem.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AdvisorId")
+                        .HasColumnType("int");
+
                     b.Property<string>("ApplicationUserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
@@ -348,6 +380,8 @@ namespace AcademicAdvisorAppointmentSystem.Data.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AdvisorId");
 
                     b.HasIndex("ApplicationUserId")
                         .IsUnique();
@@ -572,8 +606,32 @@ namespace AcademicAdvisorAppointmentSystem.Data.Migrations
                     b.Navigation("Faculty");
                 });
 
+            modelBuilder.Entity("AcademicAdvisorAppointmentSystem.Models.DepartmentAdmin", b =>
+                {
+                    b.HasOne("AcademicAdvisorAppointmentSystem.Models.ApplicationUser", "ApplicationUser")
+                        .WithOne()
+                        .HasForeignKey("AcademicAdvisorAppointmentSystem.Models.DepartmentAdmin", "ApplicationUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AcademicAdvisorAppointmentSystem.Models.Department", "Department")
+                        .WithMany()
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
+
+                    b.Navigation("Department");
+                });
+
             modelBuilder.Entity("AcademicAdvisorAppointmentSystem.Models.Student", b =>
                 {
+                    b.HasOne("AcademicAdvisorAppointmentSystem.Models.Advisor", "Advisor")
+                        .WithMany()
+                        .HasForeignKey("AdvisorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("AcademicAdvisorAppointmentSystem.Models.ApplicationUser", "ApplicationUser")
                         .WithOne()
                         .HasForeignKey("AcademicAdvisorAppointmentSystem.Models.Student", "ApplicationUserId")
@@ -584,6 +642,8 @@ namespace AcademicAdvisorAppointmentSystem.Data.Migrations
                         .WithMany()
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Advisor");
 
                     b.Navigation("ApplicationUser");
 
